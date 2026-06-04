@@ -1,0 +1,77 @@
+@model ICinema.Web.Models.Movie
+
+@{
+    ViewData["Title"] = "Add Movie";
+}
+
+<h1>Add Movie</h1>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data" class="row g-3">
+    <div class="col-md-6">
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Genre" class="form-label"></label>
+            <input asp-for="Genre" class="form-control" />
+            <span asp-validation-for="Genre" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Category" class="form-label"></label>
+            <input asp-for="Category" class="form-control" />
+            <span asp-validation-for="Category" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="ReleaseYear" class="form-label"></label>
+            <input asp-for="ReleaseYear" class="form-control" type="number" />
+            <span asp-validation-for="ReleaseYear" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Rating" class="form-label"></label>
+            <input asp-for="Rating" class="form-control" type="number" step="0.1" />
+            <span asp-validation-for="Rating" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="mb-3">
+            <label class="form-label">Upload Local Poster</label>
+            <input type="file" name="posterFile" class="form-control" accept="image/*" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="PosterUrl" class="form-label">Or enter Poster URL</label>
+            <input asp-for="PosterUrl" class="form-control" />
+            <span asp-validation-for="PosterUrl" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Duration" class="form-label"></label>
+            <input asp-for="Duration" class="form-control" type="number" />
+            <span asp-validation-for="Duration" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Cast" class="form-label"></label>
+            <input asp-for="Cast" class="form-control" />
+            <span asp-validation-for="Cast" class="text-danger"></span>
+        </div>
+        <div class="form-check mb-3">
+            <input asp-for="IsFeatured" class="form-check-input" />
+            <label asp-for="IsFeatured" class="form-check-label"></label>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-12 text-end">
+        <button type="submit" class="btn btn-success">Save Movie</button>
+        <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

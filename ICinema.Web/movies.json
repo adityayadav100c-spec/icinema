@@ -1,0 +1,54 @@
+[
+  {
+    "Id": "1",
+    "Title": "Midnight Noir",
+    "Description": "A suspense-filled thriller about a reporter chasing a city-wide conspiracy.",
+    "Genre": "Thriller",
+    "Category": "Premiere",
+    "ReleaseYear": 2025,
+    "Rating": 8.2,
+    "PosterUrl": "https://via.placeholder.com/600x340?text=Midnight\u002BNoir",
+    "Duration": 128,
+    "Cast": "Ayesha Khan, Raj Singh",
+    "IsFeatured": true
+  },
+  {
+    "Id": "2",
+    "Title": "Starlight Escape",
+    "Description": "A family adventure set aboard a futuristic space ferry escaping a collapsing planet.",
+    "Genre": "Adventure",
+    "Category": "Family",
+    "ReleaseYear": 2024,
+    "Rating": 7.8,
+    "PosterUrl": "https://via.placeholder.com/600x340?text=Starlight\u002BEscape",
+    "Duration": 112,
+    "Cast": "Mira Patel, Daniel Chen",
+    "IsFeatured": false
+  },
+  {
+    "Id": "3",
+    "Title": "Retro Rhythm",
+    "Description": "A musical drama that follows a street band through the ups and downs of one unforgettable summer.",
+    "Genre": "Musical",
+    "Category": "Drama",
+    "ReleaseYear": 2023,
+    "Rating": 8.3,
+    "PosterUrl": "/images/posters/9cf4d3ad-9d88-4ac4-a7b1-7312d0ec1b3c_Screenshot 2026-06-04 133349.png",
+    "Duration": 104,
+    "Cast": "Sara Ali, Ben Kapoor",
+    "IsFeatured": false
+  },
+  {
+    "Id": "5",
+    "Title": "Love on Screen",
+    "Description": "A romantic comedy about two rival filmmakers who are forced to collaborate on a blockbuster.",
+    "Genre": "Romance",
+    "Category": "Comedy",
+    "ReleaseYear": 2024,
+    "Rating": 7.9,
+    "PosterUrl": "https://via.placeholder.com/600x340?text=Love\u002Bon\u002BScreen",
+    "Duration": 115,
+    "Cast": "Riya Patel, Ethan Miles",
+    "IsFeatured": false
+  }
+]

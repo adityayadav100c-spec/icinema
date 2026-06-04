@@ -1,0 +1,218 @@
+@model ICinema.Web.Models.MovieFilterViewModel
+
+@{
+    ViewData["Title"] = "Browse Movies";
+    var featuredMovies = Model.Movies.Take(2).ToList();
+}
+
+<section class="hero-banner mb-5">
+    <div class="hero-content">
+        <span class="eyebrow">Now Showing</span>
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <h1>ICinema brings the best films to your screen</h1>
+                <p class="lead">Explore top picks, filter by genre and year, and discover the latest releases in a modern theater-style catalog.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary btn-lg me-3" asp-controller="Movies" asp-action="Index">Open Admin</a>
+                    <a class="btn btn-outline-light btn-lg" href="#browse">Browse Movies</a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="hero-quickcard p-4 rounded-4 border border-white border-opacity-15 shadow-sm mt-4 mt-lg-0 bg-white bg-opacity-10">
+                    <p class="text-uppercase text-white-50 fw-bold small mb-3">Today's top picks</p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <div class="metric">
+                            <span class="metric-value">@Model.Movies.Count()</span>
+                            <span class="metric-label">Showing now</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">@Model.Genres.Count()</span>
+                            <span class="metric-label">Genres available</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">@Model.Categories.Count()</span>
+                            <span class="metric-label">Curated categories</span>
+                        </div>
+                    </div>
+                    <p class="text-white-75 mt-3 mb-0">Use the filter panel below to find your next favorite movie fast.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="hero-highlights mb-5">
+    <div class="row row-cols-1 row-cols-md-3 g-4 align-items-stretch">
+        <div class="col">
+            <div class="highlight-card h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <h3>Fast browsing</h3>
+                    <p>Filter movies by genre, rating, category and release year with instant search.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="highlight-card h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <h3>Modern cinema style</h3>
+                    <p>Beautiful cards, badges, and a clean theater interface designed for movie-goers.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="highlight-card h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <h3>Admin-ready</h3>
+                    <p>Use the admin portal to manage listings, then show the result immediately to visitors.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="popular-tags mb-5">
+    <h2 class="h4 mb-3 section-heading">Popular categories</h2>
+    <div class="d-flex flex-wrap gap-2">
+        @foreach (var category in Model.Categories)
+        {
+            <span class="badge category-pill">@category</span>
+        }
+    </div>
+</section>
+
+<section class="filter-panel mb-5 p-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between mb-3 gap-3">
+        <div>
+            <h2 class="h4 mb-1 section-heading">Filter the catalog</h2>
+            <p class="text-muted mb-0">Refine your search and find exactly the right movie for your audience.</p>
+        </div>
+        <div>
+            <span class="badge bg-secondary me-1">Genres: @Model.Genres.Count()</span>
+            <span class="badge bg-secondary">Years: @Model.ReleaseYears.Count()</span>
+        </div>
+    </div>
+
+    <form method="get" class="row g-3">
+        <div class="col-lg-4">
+            <label class="form-label">Search</label>
+            <input name="SearchTerm" value="@Model.SearchTerm" class="form-control" placeholder="Search title or description" />
+        </div>
+        <div class="col-sm-6 col-lg-2">
+            <label class="form-label">Genre</label>
+            <select name="Genre" class="form-select">
+                <option value="">All genres</option>
+                @foreach (var genre in Model.Genres)
+                {
+                    <option value="@genre" selected="@(genre == Model.Genre ? "selected" : null)">@genre</option>
+                }
+            </select>
+        </div>
+        <div class="col-sm-6 col-lg-2">
+            <label class="form-label">Category</label>
+            <select name="Category" class="form-select">
+                <option value="">All categories</option>
+                @foreach (var category in Model.Categories)
+                {
+                    <option value="@category" selected="@(category == Model.Category ? "selected" : null)">@category</option>
+                }
+            </select>
+        </div>
+        <div class="col-sm-6 col-lg-2">
+            <label class="form-label">Min Rating</label>
+            <select name="MinRating" class="form-select">
+                <option value="">Any</option>
+                @foreach (var rating in Model.Ratings)
+                {
+                    <option value="@rating" selected="@(rating == Model.MinRating ? "selected" : null)">@rating+</option>
+                }
+            </select>
+        </div>
+        <div class="col-sm-6 col-lg-2">
+            <label class="form-label">Release Year</label>
+            <select name="ReleaseYear" class="form-select">
+                <option value="">Any</option>
+                @foreach (var year in Model.ReleaseYears)
+                {
+                    <option value="@year" selected="@(year == Model.ReleaseYear ? "selected" : null)">@year</option>
+                }
+            </select>
+        </div>
+        <div class="col-12 text-end">
+            <button type="submit" class="btn btn-primary">Apply filters</button>
+            <a class="btn btn-outline-secondary" href="@Url.Action("Index", "Home")">Clear</a>
+        </div>
+    </form>
+</section>
+
+@if (featuredMovies.Any())
+{
+    <section class="featured-section mb-5">
+        <h2 class="h4 mb-4 section-heading">Featured picks</h2>
+        <div class="row g-4">
+            @foreach (var movie in featuredMovies)
+            {
+                <div class="col-md-6">
+                    <div class="card featured-card overflow-hidden">
+                        <div class="row g-0 align-items-center">
+                            <div class="col-5">
+                                <img src="@(string.IsNullOrWhiteSpace(movie.PosterUrl) ? "https://via.placeholder.com/600x340?text=Poster" : movie.PosterUrl)" class="img-fluid rounded-start" alt="@movie.Title poster" onerror="this.onerror=null;this.src='https://via.placeholder.com/600x340?text=Poster';" />
+                            </div>
+                            <div class="col-7">
+                                <div class="card-body py-4">
+                                    <span class="badge bg-warning text-dark mb-2">@movie.Category</span>
+                                    <h3 class="card-title mb-2">@movie.Title</h3>
+                                    <p class="card-text text-muted">@movie.Genre • @movie.ReleaseYear</p>
+                                    <p class="card-text">@movie.Description</p>
+                                    <div class="d-flex align-items-center justify-content-between mt-3">
+                                        <span class="movie-rating">@movie.Rating <small>/ 10</small></span>
+                                        <a class="btn btn-sm btn-outline-primary" asp-controller="Movies" asp-action="Details" asp-route-id="@movie.Id">Details</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+}
+
+<section id="browse" class="mb-5">
+    <div class="d-flex align-items-center justify-content-between mb-4 flex-column flex-md-row gap-3">
+        <div>
+            <h2 class="h4 mb-1 section-heading">Latest in theaters</h2>
+            <p class="text-muted mb-0">A cinema-first catalog with posters, ratings, and quick access to details.</p>
+        </div>
+        <a class="btn btn-outline-primary" href="@Url.Action("Index", "Movies")">Manage listings</a>
+    </div>
+    @if (!Model.Movies.Any())
+    {
+        <div class="alert alert-warning">No movies found for these filters. Browse the sample catalog or update the admin collection.</div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+            @foreach (var movie in Model.Movies)
+            {
+                <div class="col">
+                    <div class="card movie-card h-100 shadow-sm">
+                        <img src="@(string.IsNullOrWhiteSpace(movie.PosterUrl) ? "https://via.placeholder.com/600x340?text=Movie+Poster" : movie.PosterUrl)" class="card-img-top" alt="@movie.Title poster" onerror="this.onerror=null;this.src='https://via.placeholder.com/600x340?text=Movie+Poster';" />
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="badge bg-warning text-dark">@movie.Category</span>
+                                <span class="badge bg-primary">@movie.Genre</span>
+                            </div>
+                            <h5 class="card-title">@movie.Title</h5>
+                            <p class="card-text text-muted small mb-3">@movie.ReleaseYear • @movie.Duration min</p>
+                            <p class="card-text flex-grow-1">@movie.Description</p>
+                            <div class="d-flex justify-content-between align-items-center mt-4">
+                                <span class="movie-rating">@movie.Rating <small>/ 10</small></span>
+                                <a class="btn btn-sm btn-outline-primary" asp-controller="Movies" asp-action="Details" asp-route-id="@movie.Id">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</section>

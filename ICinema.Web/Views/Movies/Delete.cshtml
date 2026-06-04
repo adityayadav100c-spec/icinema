@@ -1,0 +1,22 @@
+@model ICinema.Web.Models.Movie
+
+@{
+    ViewData["Title"] = "Delete Movie";
+}
+
+<h1>Delete Movie</h1>
+<p class="text-danger">Are you sure you want to delete the movie <strong>@Model.Title</strong>?</p>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5>@Model.Title</h5>
+        <p class="text-muted">@Model.Genre • @Model.Category • @Model.ReleaseYear</p>
+        <p>@Model.Description</p>
+    </div>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+</form>
